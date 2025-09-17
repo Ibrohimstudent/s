@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GrayHaus Furniture</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">GrayHaus</div>
+    <nav>
+      <ul>
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#collections">Collections</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+<section id="home" class="hero">
+    <div class="hero-text">
+      <h1>Modern & Stylish Furniture</h1>
+      <p>Discover comfort and elegance with our curated furniture collection.</p>
+      <button class="btn">Shop Now</button>
+    </div>
+  
+    <!-- Carousel controls -->
+    <div class="carousel-controls">
+      <span class="prev">&#10094;</span>
+      <span class="next">&#10095;</span>
+    </div>
+  
+    <!-- Carousel dots -->
+    <div class="carousel-dots"></div>
+  </section>
+
+  <!-- Collections Section -->
+  <section id="collections" class="collections reveal slide-up">
+    <h2>Our Collections</h2>
+    <div class="cards">
+      <div class="card reveal zoom-in">
+        <img src="https://static.wixstatic.com/media/b478b6_048f93e3a56d471cbdb0a7117fb38e54~mv2.jpg/v1/crop/x_0,y_400,w_1601,h_1601/fill/w_288,h_288,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Grayhaus_Full%20Service%20Interior%20Design_Portland%2C%20Oregon_Maricara%20Modern%2019.jpg" alt="Sofa">
+        <h3>Luxury Sofas</h3>
+        <p>Elegant designs crafted for comfort and durability.</p>
+      </div>
+      <div class="card reveal zoom-in">
+        <img src="https://static.wixstatic.com/media/48bbc0_12304cfcd68148f3945dbc3a0ba8d029~mv2.jpg/v1/crop/x_0,y_874,w_5241,h_5241/fill/w_288,h_288,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/sunset%20circle0295.jpg" alt="Table">
+        <h3>Modern Tables</h3>
+        <p>Functional pieces with a timeless appeal.</p>
+      </div>
+      <div class="card reveal zoom-in">
+      <img src="https://static.wixstatic.com/media/48bbc0_a63d276916c74e259d8089c34d56d508~mv2.jpg/v1/crop/x_0,y_874,w_5241,h_5241/fill/w_288,h_288,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/sunset%20circle0285.jpg">
+        <h3>Stylish Chairs</h3>
+        <p>Blending comfort with contemporary design.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about reveal fade-in">
+    <div class="about-text">
+      <h2>About Us</h2>
+      <p>
+        At GrayHaus, we believe that furniture is more than just decor —
+        it's a reflection of lifestyle and personality. Our collections
+        combine premium materials with innovative designs to bring warmth
+        and elegance into your home.
+      </p>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact reveal slide-up">
+    <h2>Get in Touch</h2>
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Email Address" required>
+      <textarea placeholder="Your Message" required></textarea>
+      <button style="padding: 10px 40px; border-radius: 5px; border: 1px solid orange; background-color: orange; color: white;" type="submit" class="btn">Send Message</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© 2025 GrayHaus Furniture. All Rights Reserved.</p>
+    <div class="socials">
+      <a href="#"><i class="fab fa-facebook"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // Navbar scroll effect
+    window.addEventListener("scroll", function() {
+      const navbar = document.querySelector(".navbar");
+      navbar.classList.toggle("scrolled", window.scrollY > 50);
+    });
+  
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener("click", function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute("href"))
+          .scrollIntoView({ behavior: "smooth" });
+      });
+    });
+  
+    // Scroll animations
+    const reveals = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("active");
+        }
+      });
+    }, { threshold: 0.2 });
+    reveals.forEach(reveal => observer.observe(reveal));
+  
+    // ========================
+    // Hero Carousel (Auto + Manual)
+    // ========================
+    const hero = document.querySelector(".hero");
+    const dotsContainer = document.querySelector(".carousel-dots");
+    const prevBtn = document.querySelector(".prev");
+    const nextBtn = document.querySelector(".next");
+  
+    const images = [
+    "https://static.wixstatic.com/media/48bbc0_c58278a1ee094b6886e260ec5062051f~mv2.jpg/v1/fill/w_780,h_745,q_90,enc_avif,quality_auto/48bbc0_c58278a1ee094b6886e260ec5062051f~mv2.jpg"  ,
+"https://static.wixstatic.com/media/b478b6_a47287ee421f49679448e584f85c52f1~mv2.jpg/v1/fill/w_980,h_701,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/b478b6_a47287ee421f49679448e584f85c52f1~mv2.jpg",      "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1920&q=80",
+"https://static.wixstatic.com/media/48bbc0_ba4755d3eecd4aa5abb0e77b583e75e7~mv2.jpg/v1/fill/w_490,h_852,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/48bbc0_ba4755d3eecd4aa5abb0e77b583e75e7~mv2.jpg"    ];
+  
+    let current = 0;
+    let interval;
+  
+    // Create dots dynamically
+    images.forEach((_, i) => {
+      const dot = document.createElement("span");
+      dot.addEventListener("click", () => goToSlide(i));
+      dotsContainer.appendChild(dot);
+    });
+    const dots = dotsContainer.querySelectorAll("span");
+  
+    function updateSlide() {
+      hero.style.backgroundImage =
+        ` url(${images[current]})`;
+        hero.style.backgroundSize = "100% 120%"
+      dots.forEach(dot => dot.classList.remove("active"));
+      dots[current].classList.add("active");
+    }
+  
+    function nextSlide() {
+      current = (current + 1) % images.length;
+      updateSlide();
+    }
+  
+    function prevSlide() {
+      current = (current - 1 + images.length) % images.length;
+      updateSlide();
+    }
+  
+    function goToSlide(index) {
+      current = index;
+      updateSlide();
+      resetInterval();
+    }
+  
+    function startInterval() {
+      interval = setInterval(nextSlide, 5000);
+    }
+  
+    function resetInterval() {
+      clearInterval(interval);
+      startInterval();
+    }
+  
+    // Event listeners
+    nextBtn.addEventListener("click", () => {
+      nextSlide();
+      resetInterval();
+    });
+    prevBtn.addEventListener("click", () => {
+      prevSlide();
+      resetInterval();
+    });
+  
+    // Init
+    updateSlide();
+    startInterval();
+  </script>
+  
+  
+</body>
+</html>
